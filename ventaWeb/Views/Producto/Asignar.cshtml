@@ -1,0 +1,274 @@
+﻿@model ventaWeb.Models.ProductoTienda
+
+@{
+    ViewBag.Title = "Asignar";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="container">
+    <div class="row" style="margin-top: 30px">
+        <div class="col-sm-12">
+            <div class="panel panel-primary">
+
+                <div class="panel-heading">
+                    <h4>Asignar Productos a Tienda</h4>
+                </div>
+                <div class="panel-body">
+                    <h4>Tienda:</h4>
+                    <div class="row" style="margin-top: 20px">
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label for="campoAdicional">RUC:</label>
+                                <input type="text" id="campoRUC" class="form-control" readonly>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="campoAdicional">Nombre:</label>
+                                <input type="text" id="campoNombre" class="form-control" readonly>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="campoAdicional">Direccion:</label>
+                                <input type="text" id="campoDireccion" class="form-control" readonly>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label>&nbsp;</label>
+                                <button class="btn btn-primary btn-block" id="btnSeleccionarTienda" data-toggle="modal" data-target="#modalTienda">Seleccionar Tienda</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4>Producto:</h4>
+                    <div class="row" style="margin-top: 20px">
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label for="campoAdicional">Codigo:</label>
+                                <input type="text" id="campoCodigo" class="form-control" readonly>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="campoAdicional">Nombre:</label>
+                                <input type="text" id="campoNombreProd" class="form-control" readonly>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="campoAdicional">Descripcion:</label>
+                                <input type="text" id="campoDescripcion" class="form-control" readonly>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label>&nbsp;</label>
+                                <button class="btn btn-primary btn-block" id="btnSeleccionarProducto" data-toggle="modal" data-target="#modalProducto">Seleccionar Producto</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin-top: 20px">
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label for="campoStock">Stock</label>
+                                <input type="text" id="campoStock" class="form-control">
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label for="campoPrecio">Precio</label>
+                                <input type="text" id="campoPrecio" class="form-control">
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label>&nbsp;</label>
+                                <button class="btn btn-primary btn-block" data-toggle="modal">Asignar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    @*<div>
+                            <button class="btn btn-primary" id="btnAsignarProducto" style="display: none;">Asignar Producto</button>
+                        </div>*@
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Nuevo marco adicional -->
+    <div class="panel panel-primary custom-panel">
+        <div class="panel-heading">
+            <h4>Otro Marco</h4>
+        </div>
+        <div class="panel-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Nombre de Tienda</th>
+                        <th>RUC</th>
+                        <th>Codigo de Producto</th>
+                        <th>Nombre de Producto</th>
+                        <th>PrecioxUnidad</th>
+                        <th>Stock</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var productoTienda in Model.ProductoTiendas)
+                    {
+                        <tr>
+                            <td>@productoTienda.IdProductoTienda</td>
+                            <td>@productoTienda.oProducto.codProd</td>
+                            <td>@productoTienda.oTienda.idTienda</td>
+                            <td>@productoTienda.PrecioUnidadVenta</td>
+                            <td>@productoTienda.Stock</td>
+                            <td>@productoTienda.estado</td>
+                            <td>@productoTienda.Iniciado</td>
+                            <td>@productoTienda.FechaRegistro</td>
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalTienda" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Seleccionar Tienda</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>RUC</th>
+                                <th>Nombre</th>
+                                <th>Dirección</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var tienda in Model.Tiendas)
+                            {
+                                <tr>
+                                    <td>@tienda.ruc</td>
+                                    <td>@tienda.nombre</td>
+                                    <td>@tienda.direccion</td>
+                                    <td><button class="btn btn-primary btn-select-tienda">Seleccionar</button></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalProducto" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Seleccionar Producto</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Nombre</th>
+                                <th>Descripción</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var producto in Model.Productos)
+                            {
+                                <tr>
+                                    <td>@producto.codProd</td>
+                                    <td>@producto.nomProd</td>
+                                    <td>@producto.descProd</td>
+                                    <td><button class="btn btn-primary btn-select-producto">Seleccionar</button></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section scripts{
+    <script>
+        $(document).ready(function () {
+            // Evento al seleccionar una tienda
+            $('#modalTienda tbody').on('click', '.btn-select-tienda', function () {
+                var ruc = $(this).closest('tr').find('td:eq(0)').text();
+                var nombre = $(this).closest('tr').find('td:eq(1)').text();
+                var direccion = $(this).closest('tr').find('td:eq(2)').text();
+                $('#campoRUC').val(ruc).addClass('readonly-field').prop('readonly', true);
+                $('#campoNombre').val(nombre).removeClass('readonly-field').prop('readonly', true);
+                $('#campoDireccion').val(direccion).removeClass('readonly-field').prop('readonly', true);
+                $('#modalTienda').modal('hide');
+                validateAsignarButton();
+            });
+
+            // Evento al seleccionar un producto
+            $('#modalProducto tbody').on('click', '.btn-select-producto', function () {
+                var codigo = $(this).closest('tr').find('td:eq(0)').text();
+                var nombre = $(this).closest('tr').find('td:eq(1)').text();
+                var descripcion = $(this).closest('tr').find('td:eq(2)').text();
+                $('#campoCodigo').val(codigo).addClass('readonly-field').prop('readonly', true);
+                $('#campoNombreProd').val(nombre).removeClass('readonly-field').prop('readonly', true);
+                $('#campoDescripcion').val(descripcion).removeClass('readonly-field').prop('readonly', true);
+                $('#modalProducto').modal('hide');
+                validateAsignarButton();
+            });
+
+            // Evento al hacer clic en el botón de asignar producto
+            $('#btnAsignarProducto').click(function () {
+                // Aquí puedes agregar la lógica para asignar el producto a la tienda
+                alert('Producto asignado a la tienda');
+                resetSelection();
+            });
+
+            // Función para validar la activación del botón de asignar producto
+            function validateAsignarButton() {
+                var tiendaSelected = $('#selectedTienda').is(':visible');
+                var productoSelected = $('#selectedProducto').is(':visible');
+                if (tiendaSelected && productoSelected) {
+                    $('#btnAsignarProducto').show();
+                } else {
+                    $('#btnAsignarProducto').hide();
+                }
+            }
+
+            //// Función para resetear la selección de tienda y producto
+            //function resetSelection() {
+            //    $('#selectedTienda').hide();
+            //    $('#selectedProducto').hide();
+            //    $('#tiendaRuc').val('');
+            //    $('#tiendaNombre').val('');
+            //    $('#productoCodigo').val('');
+            //    $('#productoNombre').val('');
+            //    validateAsignarButton();
+            //}
+        });
+    </script>
+    @*<style>
+            .custom-panel {
+                width: 1300px; /* Ajusta el ancho según tus necesidades */
+                /* Ancla el panel a la izquierda */
+
+
+            }
+        </style>*@
+}

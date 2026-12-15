@@ -1,0 +1,70 @@
+﻿@model IEnumerable<ventaWeb.Models.Rol>
+
+@{
+    ViewBag.Title = "DatosRol";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row" style="margin-top:30px">
+    <div class="col-sm-12">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h2>Lista de Roles</h2>
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p style="margin-bottom:0;">
+                            <a class="btn btn-success" href="@Url.Action("Registrar","Rol")">Crear Nuevo</a>
+                        </p>
+                    </div>
+                    <div class="col-md-6 text-right">
+                        @using (Html.BeginForm("Buscar", "Rol", FormMethod.Get, new { @class = "form-inline" }))
+                        {
+                            <div class="form-group">
+                                @Html.Label("Buscar por:", new { @class = "mr-2" })
+                                @Html.TextBox("filtro", Request.QueryString["filtro"], new { @class = "form-control", placeholder = "Descripción" })
+                                <button type="submit" class="btn btn-primary">Buscar</button>
+                            </div>
+                        }
+                    </div>
+
+                </div>
+            </div>
+            <hr> <!-- Línea separadora -->
+            <div class="panel-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <tr>
+                            <th>IdRol</th>
+                            <th>Descripción</th>
+                            <th>Estado</th>
+                            <th></th>
+                        </tr>
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @item.idRol
+                                </td>
+                                <td>
+                                    @item.descRol
+                                </td>
+                                <td>
+                                    @item.estado
+                                </td>
+                                <td class="text-right">
+                                    <a class="btn btn-primary btn-sm" href="@Url.Action("Editar","Rol",new { idrol = item.idRol})">Editar</a>
+                                    <a class="btn btn-danger btn-sm" href="@Url.Action("Eliminar","Rol",new { idrol = item.idRol})">Eliminar</a>
+                                </td>
+                            </tr>
+                        }
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,161 @@
+﻿@model IEnumerable<ventaWeb.Models.Venta>
+
+@{
+    ViewBag.Title = "ConsultaVenta";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <h2>Consultar Venta</h2>
+
+    @using (Html.BeginForm("Filtrar", "Consulta", FormMethod.Get))
+    {
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title">Buscar por Fecha</h3>
+            </div>
+            <div class="panel-body">
+                <div class="form-group">
+                    <label for="fechaInicio">Fecha de Inicio:</label>
+                    <input type="date" id="fechaInicio" name="fechaInicio" value="@ViewBag.FechaInicio" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label for="fechaFin">Fecha Fin:</label>
+                    <input type="date" id="fechaFin" name="fechaFin" value="@ViewBag.FechaFin" class="form-control" />
+                </div>
+                <input type="submit" value="Buscar" class="btn btn-primary" />
+            </div>
+        </div>
+    }
+
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title">Ventas</h3>
+        </div>
+        <div class="panel-body">
+            <table class="table table-striped" id="ventasTable">
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.IdVenta)
+                    </th>
+                    <th>
+                        Registrado por:
+                    </th>
+                    <th>
+                        Cliente:
+                    </th>
+                    <th>
+                        Documento del Cliente:
+                    </th>
+                    <th>
+                        Precio Total:
+                    </th>
+                    <th>
+                        Vuelto:
+                    </th>
+                    <th>
+                        Fecha de la Venta:
+                    </th>
+                    <th>
+                    </th>
+
+                </tr>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.IdVenta)
+                        </td>
+                        <td>
+                            @item.NombreUsuario @item.ApellidoUsuario
+                        </td>
+                        <td>
+                            @item.NombreCliente @item.ApellidoCliente
+                        </td>
+                        <td>
+                            @item.NumeroDni
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Total)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Vuelto)
+                        </td>
+                        <td>
+                            @item.FechaRegistro.ToString("dd/MM/yyyy")
+                        </td>
+                        <td class="text-right">
+                            <a class="btn btn-success btn-sm" href="@Url.Action("Documento", "Ventas", new { IdVenta = item.IdVenta })">Ver Datos</a>
+                        </td>
+
+                    </tr>
+                }
+            </table>
+            <div class="text-center">
+                <ul class="pagination" id="pagination"></ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Obtener la fecha y hora actual en formato UTC
+    var currentDate = new Date();
+    var currentUtcDate = new Date(Date.UTC(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate()));
+
+    // Establecer el valor predeterminado para el campo de fecha inicio en formato UTC
+    var fechaInicioInput = document.getElementById("fechaInicio");
+    fechaInicioInput.value = currentUtcDate.toISOString().split("T")[0];
+
+    // Establecer el valor predeterminado para el campo de fecha fin en formato UTC
+    var fechaFinInput = document.getElementById("fechaFin");
+    fechaFinInput.value = currentUtcDate.toISOString().split("T")[0];
+
+    var currentPage = 1;
+    var recordsPerPage = 10;
+
+    function displayRecords(startIndex, endIndex) {
+        var rows = document.getElementById("ventasTable").rows;
+
+        for (var i = 1; i < rows.length; i++) {
+            if (i >= startIndex && i <= endIndex) {
+                rows[i].style.display = "table-row";
+            } else {
+                rows[i].style.display = "none";
+            }
+        }
+    }
+
+    function setupPagination() {
+        var table = document.getElementById("ventasTable");
+        var totalRecords = table.rows.length - 1;
+        var totalPages = Math.ceil(totalRecords / recordsPerPage);
+
+        var pagination = document.getElementById("pagination");
+        pagination.innerHTML = "";
+
+        for (var i = 1; i <= totalPages; i++) {
+            var pageLink = document.createElement("li");
+            var pageLinkInner = document.createElement("a");
+            pageLinkInner.href = "#";
+            pageLinkInner.innerHTML = i;
+
+            if (i === currentPage) {
+                pageLink.classList.add("active");
+            }
+
+            pageLinkInner.onclick = function () {
+                currentPage = parseInt(this.innerHTML);
+                displayRecords((currentPage - 1) * recordsPerPage + 1, currentPage * recordsPerPage);
+                setupPagination();
+            };
+
+            pageLink.appendChild(pageLinkInner);
+            pagination.appendChild(pageLink);
+        }
+    }
+
+    displayRecords(1, recordsPerPage);
+    setupPagination();
+</script>

@@ -1,0 +1,113 @@
+﻿@model ventaWeb.Models.Usuarios
+
+@{
+    ViewBag.Title = "Editar Usuario";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="row" style="margin-top: 30px">
+        <div class="col-sm-12">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h2>Editar Usuarios</h2>
+                </div>
+
+                <div class="panel-body">
+
+                    @using (Html.BeginForm("GuardarUsuario", "Usuario", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-group">
+                            @Html.HiddenFor(model => model.idUsuario)
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.nomUsu,"Nombres", htmlAttributes: new { @class = "control-label" })
+                            @Html.TextBoxFor(model => model.nomUsu, new { @class = "form-control", required = "required" })
+                            @Html.ValidationMessageFor(model => model.nomUsu, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.apeUsu,"Apellidos", htmlAttributes: new { @class = "control-label" })
+                            @Html.TextBoxFor(model => model.apeUsu, new { @class = "form-control", required = "required" })
+                            @Html.ValidationMessageFor(model => model.apeUsu, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            @Html.Label("Correo", "Correo electrónico", htmlAttributes: new { @class = "control-label" })
+                            @Html.EditorFor(model => model.correo, new { htmlAttributes = new { @class = "form-control", required = "required", type = "email" } })
+                            @Html.ValidationMessageFor(model => model.correo, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            @Html.Label("Contraseña", htmlAttributes: new { @class = "control-label" })
+                            <div class="input-group">
+                                @Html.TextBoxFor(model => model.pw, new { @class = "form-control password-field", id = "password-field", type = "password", required = "required" })
+                                <div class="input-group-append">
+                                    <button class="btn btn-default" type="button" id="show-password-button">Mostrar</button>
+                                </div>
+                            </div>
+                            @Html.ValidationMessageFor(model => model.pw, "", new { @class = "text-danger" })
+                        </div>
+
+                        @*<div class="form-group">
+                            @Html.LabelFor(model => model.idTienda, "Tienda", htmlAttributes: new { @class = "control-label" })
+                            @Html.DropDownList("idTienda", (IEnumerable<SelectListItem>)ViewBag.tiendas, new { @class = "form-control", required = "required" })
+                            @Html.ValidationMessageFor(model => model.idTienda, "", new { @class = "text-danger" })
+                        </div>*@
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.idRol, "Rol", htmlAttributes: new { @class = "control-label" })
+                            @Html.DropDownList("idRol", (IEnumerable<SelectListItem>)ViewBag.roles, new { @class = "form-control", required = "required" })
+                            @Html.ValidationMessageFor(model => model.idRol, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.estado,"Estado", htmlAttributes: new { @class = "control-label" })
+                            @Html.DropDownListFor(model => model.estado, new List<SelectListItem>
+                            {
+                                new SelectListItem { Text = "Activo", Value = "Activo" },
+                                new SelectListItem { Text = "No activo", Value = " No activo" }
+                            }, new { @class = "form-control", required = "required" })
+                            @Html.ValidationMessageFor(model => model.estado, "", new { @class = "text-danger" })
+                        </div>
+
+
+                        <div class="form-group">
+                            <input type="submit" value="Actualizar" class="btn btn-primary" />
+                            @Html.ActionLink("Cancelar", "DatosUsuario", null, new { @class = "btn btn-warning" })
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $('#show-password-button').click(function () {
+                var passwordField = $('#password-field');
+                var passwordFieldType = passwordField.attr('type');
+                var showPasswordButton = $(this);
+
+                if (passwordFieldType === 'password') {
+                    passwordField.attr('type', 'text');
+                    showPasswordButton.text('Ocultar');
+                } else {
+                    passwordField.attr('type', 'password');
+                    showPasswordButton.text('Mostrar');
+                }
+            });
+        });
+    </script>
+}
+<style>
+    .form-control .password-field {
+        width: 100%;
+    }
+</style>

@@ -1,0 +1,83 @@
+﻿@model IEnumerable<ventaWeb.Models.Producto>
+
+@{
+    ViewBag.Title = "DatosProducto";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="row" style="margin-top:30px">
+    <div class="col-sm-12">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h2>Lista de Productos</h2>
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p style="margin-bottom:0;">
+                            <a class="btn btn-success" href="@Url.Action("Registrar","Producto")">Crear Nuevo</a>
+                        </p>
+                    </div>
+                    <div class="col-md-6 text-right">
+                        @using (Html.BeginForm("Buscar", "Producto", FormMethod.Get, new { @class = "form-inline" }))
+                        {
+                            <div class="form-group">
+                                @Html.Label("Buscar por:", new { @class = "mr-2" })
+                                @Html.TextBox("filtro", Request.QueryString["filtro"], new { @class = "form-control", placeholder = "Codigo o Nombre" })
+                                <button type="submit" class="btn btn-primary">Buscar</button>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <hr> <!-- Línea separadora -->
+            <div class="panel-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <tr>
+                            <th>Código</th>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th>Categoría</th>
+                            <th>Precio X Unidad</th>
+                            <th>Stock</th>
+                            <th>Estado</th>
+                            <th></th>
+                        </tr>
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @item.codProd
+                                </td>
+                                <td>
+                                    @item.nomProd
+                                </td>
+                                <td>
+                                    @item.descProd
+                                </td>
+                                <td>
+                                    @item.descCat
+                                </td>
+                                <td>
+                                    @item.precio
+                                </td>
+                                <td>
+                                    @item.stock
+                                </td>
+                                <td>
+                                    @item.estado
+                                </td>
+                                <td class="text-right">
+                                    <a class="btn btn-primary btn-sm" href="@Url.Action("Editar", "Producto", new { idProducto = item.idProducto })">Editar</a>
+                                    <a class="btn btn-danger btn-sm" href="@Url.Action("Eliminar", "Producto", new { idProducto = item.idProducto })">Eliminar</a>
+                                </td>
+                            </tr>
+                        }
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,28 @@
+﻿@model ventaWeb.Models.Cliente
+
+@{
+    ViewBag.Title = "Eliminar";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row" style="margin-top:30px">
+    <div class="col-sm-12">
+        <div class="panel panel-warning">
+
+            <div class="panel-heading">
+                <h2>Eliminar Cliente</h2>
+            </div>
+
+            <div class="panel-body">
+                <div class="alert alert-danger">
+                    ¿Estás seguro de que deseas eliminar al cliente con el numero de documento : (@Html.DisplayTextFor(m => m.nroDocu))  @Html.DisplayTextFor(m => m.nombre) @Html.DisplayTextFor(M => M.apellido)?
+                </div>
+                <form action="@Url.Action("EliminarCliente", "Cliente", new { idCliente = Model.idCliente })" method="post">
+                    <button type="submit" class="btn btn-danger">Eliminar</button>
+                    <a class="btn btn-warning" href="@Url.Action("DatosCliente", "Cliente")">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,87 @@
+﻿@model IEnumerable<ventaWeb.Models.Cliente>
+
+@{
+    ViewBag.Title = "DatosCliente";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row" style="margin-top:30px">
+    <div class="col-sm-12">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h2>Lista de Clientes</h2>
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p style="margin-bottom:0;">
+                            <a class="btn btn-success" href="@Url.Action("Registrar","Cliente")">Crear Nuevo</a>
+                        </p>
+                    </div>
+                    <div class="col-md-6 text-right">
+                        @using (Html.BeginForm("Buscar", "Cliente", FormMethod.Get, new { @class = "form-inline" }))
+                        {
+                            <div class="form-group">
+                                @Html.Label("Buscar por:", new { @class = "mr-2" })
+                                @Html.TextBox("filtro", Request.QueryString["filtro"], new { @class = "form-control", placeholder = "Nombre/NroDocumento/Apellido" })
+                                <button type="submit" class="btn btn-primary">Buscar</button>
+                            </div>
+                        }
+                    </div>
+
+                </div>
+            </div>
+            <hr> <!-- Línea separadora -->
+            <div class="panel-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <tr>
+                            <th>IdCliente</th>
+                            <th>Tipo de Documento</th>
+                            <th>Numero de Documento</th>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                            <th>Dirección</th>
+                            <th>Teléfono</th>
+                            <th></th>
+                        </tr>
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @item.idCliente
+                                </td>
+                                <td>
+                                    @item.tipoDocu
+                                </td>
+                                <td>
+                                    @item.nroDocu
+                                </td>
+                                <td>
+                                    @item.nombre
+                                </td>
+                                <td>
+                                    @item.apellido
+                                </td>
+                                <td>
+                                    @item.direccion
+                                </td>
+                                <td>
+                                    @item.fono
+                                </td>
+                                <td class="text-right">
+                                    <a class="btn btn-primary btn-sm" href="@Url.Action("Editar","Cliente",new { idcliente = item.idCliente})">Editar</a>
+                                    <a class="btn btn-danger btn-sm" href="@Url.Action("Eliminar","Cliente",new { idcliente = item.idCliente})">Eliminar</a>
+                                </td>
+                            </tr>
+                        }
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,30 @@
+﻿@model ventaWeb.Models.Producto
+
+@{
+    ViewBag.Title = "Eliminar";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="row" style="margin-top:30px">
+    <div class="col-sm-12">
+        <div class="panel panel-warning">
+
+            <div class="panel-heading">
+                <h2>Eliminar Usuario</h2>
+            </div>
+
+            <div class="panel-body">
+                <div class="alert alert-danger">
+                    ¿Estás seguro de que deseas eliminar el producto @Html.DisplayTextFor(m=>m.codProd) (@Html.DisplayTextFor(m => m.nomProd))?
+                </div>
+                <form action="@Url.Action("EliminarProducto", "Producto", new { idProducto = Model.idProducto })" method="post">
+                    <button type="submit" class="btn btn-danger">Eliminar</button>
+                    <a class="btn btn-warning" href="@Url.Action("DatosProducto", "Producto")">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+

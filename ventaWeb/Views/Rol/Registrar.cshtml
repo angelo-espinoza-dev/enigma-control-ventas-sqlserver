@@ -1,0 +1,52 @@
+﻿@model ventaWeb.Models.Rol
+
+@{
+    ViewBag.Title = "Registrar";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="row" style="margin-top: 30px">
+        <div class="col-sm-12">
+            <div class="panel panel-success">
+                <div class="panel-heading">
+                    <h2>Registrar Rol</h2>
+                </div>
+                <div class="panel-body">
+                    <form action="@Url.Action("RegistrarRol","Rol")" method="post" onsubmit="return validarFormulario()">
+                        <div class="form-group">
+                            <label>Descripción</label>
+                            <input type="text" class="form-control" name="descRol" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Estado</label>
+                            <select class="form-control" name="estado" required>
+                                <option value="" disabled selected>--Seleccione un estado--</option>
+                                <option value="Activo">Activo</option>
+                                <option value="No Activo">No Activo</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-success">Registrar</button>
+                        <a class="btn btn-warning" href="@Url.Action("DatosRol","Rol")">Volver</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function validarFormulario() {
+        var descRol = document.getElementsByName("descRol")[0].value;
+        var estado = document.getElementsByName("estado")[0].value;
+
+        if (descRol === "" || estado === "") {
+            alert("Por favor, complete todos los campos.");
+            return false;
+        }
+
+        return true;
+    }
+</script>
+
+

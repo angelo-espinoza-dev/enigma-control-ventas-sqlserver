@@ -1,0 +1,74 @@
+﻿@model ventaWeb.Models.Cliente
+
+@{
+    ViewBag.Title = "Editar";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row" style="margin-top:30px">
+    <div class="col-sm-12">
+
+        <div class="panel panel-info">
+            <div class="panel-heading">
+                <h2>Editar Cliente</h2>
+            </div>
+            <div class="panel-body">
+                <form action="@Url.Action("EditarCliente","Cliente")" method="post" onsubmit="return validarFormulario()">
+                    <input type="hidden" class="form-control" name="IdCliente" value="@Html.DisplayFor(m => m.idCliente)" />
+                    <div class="form-group">
+                        <label>Tipo Documento</label>
+                        @Html.DropDownListFor(m => m.tipoDocu, new SelectList(new[]
+                        {
+                            new { Value = "DNI", Text = "DNI" },
+                            new { Value = "Carnet Extranjeria", Text = "Carnet Extranjeria" },
+                            new { Value = "RUC", Text = "RUC" }
+                        }, "Value", "Text", Model.tipoDocu), new { @class = "form-control", required = "required" })
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>Numero Documento</label>
+                        <input type="text" class="form-control" name="nroDocu" value="@Html.DisplayFor(m => m.nroDocu)" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" class="form-control" name="nombre" value="@Html.DisplayFor(m => m.nombre)" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Apellido</label>
+                        <input type="text" class="form-control" name="apellido" value="@Html.DisplayFor(m => m.apellido)" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Direccion</label>
+                        <input type="text" class="form-control" name="direccion" value="@Html.DisplayFor(m => m.direccion)" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Telefono</label>
+                        <input type="text" class="form-control" name="fono" value="@Html.DisplayFor(m => m.fono)" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary">Actualizar</button>
+                    <a class="btn btn-warning" href="@Url.Action("DatosCliente","Cliente")">Volver</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function validarFormulario() {
+        var tipoDocu = document.getElementsByName("tipoDocu")[0].value;
+        var nroDocu = document.getElementsByName("nroDocu")[0].value;
+        var nombre = document.getElementsByName("nombre")[0].value;
+        var apellido = document.getElementsByName("apellido")[0].value;
+        var direccion = document.getElementsByName("direccion")[0].value;
+        var fono = document.getElementsByName("fono")[0].value;
+
+        if (tipoDocu === "" || nroDocu === "" || nombre === "" || apellido === "" || direccion === "" || fono === "") {
+            alert("Por favor, complete todos los campos.");
+            return false;
+        }
+
+        return true;
+    }
+</script>
+

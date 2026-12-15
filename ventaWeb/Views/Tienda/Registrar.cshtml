@@ -1,0 +1,70 @@
+﻿@model ventaWeb.Models.Tienda
+
+@{
+    ViewBag.Title = "Registrar";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="row" style="margin-top: 30px">
+        <div class="col-sm-12">
+            <div class="panel panel-success">
+                <div class="panel-heading">
+                    <h2>Registrar Tienda</h2>
+                </div>
+                <div class="panel-body">
+                    <form action="@Url.Action("RegistrarTienda","Tienda")" method="post" onsubmit="return validarFormulario()">
+                        <div class="form-group">
+                            <label>Nombre</label>
+                            <input type="text" class="form-control" name="nombre" required />
+                        </div>
+                        <div class="form-group">
+                            <label>RUC</label>
+                            <input type="text" class="form-control" name="ruc" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Dirección</label>
+                            <input type="text" class="form-control" name="direccion" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono</label>
+                            <input type="text" class="form-control" name="fono" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Estado</label>
+                            <select class="form-control" name="estado" required>
+                                <option value="" disabled selected>--Seleccione un estado--</option>
+                                <option value="Activo">Activo</option>
+                                <option value="No Activo">No Activo</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-success">Registrar</button>
+                        <a class="btn btn-warning" href="@Url.Action("DatosTienda","Tienda")">Volver</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function validarFormulario() {
+        var nombre = document.getElementsByName("nombre")[0].value;
+        var ruc = document.getElementsByName("ruc")[0].value;
+        var direccion = document.getElementsByName("direccion")[0].value;
+        var telefono = document.getElementsByName("telefono")[0].value;
+        var estado = document.getElementsByName("estado")[0].value;
+
+        if (nombre === "" || ruc === "" || direccion === "" || telefono === "" || estado === "") {
+            alert("Por favor, complete todos los campos.");
+            return false;
+        }
+
+        if (estado === "") {
+            alert("Por favor, seleccione un estado válido.");
+            return false;
+        }
+
+        return true;
+    }
+</script>

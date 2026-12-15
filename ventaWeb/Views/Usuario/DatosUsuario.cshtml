@@ -1,0 +1,68 @@
+﻿@model IEnumerable<ventaWeb.Models.Usuarios>
+
+@{
+    ViewBag.Title = "DatosUsuario";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row" style="margin-top: 30px">
+    <div class="col-sm-12">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h2>Lista de Usuarios</h2>
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p style="margin-bottom: 0;">
+                            <a class="btn btn-success" href="@Url.Action("Registrar", "Usuario")">Agregar Nuevo</a>
+                        </p>
+                    </div>
+                    <div class="col-md-6 text-right">
+                        @using (Html.BeginForm("Buscar", "Usuario", FormMethod.Get, new { @class = "form-inline" }))
+                        {
+                            <div class="form-group">
+                                @Html.Label("Buscar por:", new { @class = "mr-2" })
+                                @Html.TextBox("filtro", Request.QueryString["filtro"], new { @class = "form-control", placeholder = "Nombre, Apellido o Correo" })
+                                <button type="submit" class="btn btn-primary">Buscar</button>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <hr> <!-- Línea separadora -->
+            <div class="panel-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <tr>
+                            <th>Id de Usuario</th>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                            <th>Correo</th>
+                           
+                            <th>Rol</th>
+                            <th>Estado</th>
+                            <th></th>
+                        </tr>
+                        @foreach (var usuario in Model)
+                        {
+                            <tr>
+                                <td>@usuario.idUsuario</td>
+                                <td>@usuario.nomUsu</td>
+                                <td>@usuario.apeUsu</td>
+                                <td>@usuario.correo</td>
+                              
+                                <td>@usuario.DescripcionRol</td>
+                                <td>@usuario.estado</td>
+                                <td class="text-right">
+                                    <a class="btn btn-primary btn-sm" href="@Url.Action("Editar", "Usuario", new { idUsuario = usuario.idUsuario })">Editar</a>
+                                    <a class="btn btn-danger btn-sm" href="@Url.Action("Eliminar", "Usuario", new { idUsuario = usuario.idUsuario })">Eliminar</a>
+                                </td>
+                            </tr>
+                        }
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

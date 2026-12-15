@@ -1,0 +1,73 @@
+﻿@model ventaWeb.Models.Cliente
+
+@{
+    ViewBag.Title = "Registrar";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="row" style="margin-top: 30px">
+        <div class="col-sm-12">
+            <div class="panel panel-success">
+                <div class="panel-heading">
+                    <h2>Registrar Cliente</h2>
+                </div>
+                <div class="panel-body">
+                    <form action="@Url.Action("RegistrarCliente","Cliente")" method="post" onsubmit="return validarFormulario()">
+                        <div class="form-group">
+                            <label>Tipo Documento</label>
+                            <select class="form-control" name="tipoDocu" required>
+                                <option value="DNI">DNI</option>
+                                <option value="Carnet Extranjeria">Carnet Extranjeria</option>
+                                <option value="RUC">RUC</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Numero Documento</label>
+                            <input type="text" class="form-control" name="nroDocu" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Nombre</label>
+                            <input type="text" class="form-control" name="nombre" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Apellido</label>
+                            <input type="text" class="form-control" name="apellido" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Direccion</label>
+                            <input type="text" class="form-control" name="direccion" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Telefono</label>
+                            <input type="text" class="form-control" name="fono" required />
+                        </div>
+                        <button type="submit" class="btn btn-success">Registrar</button>
+                        <a class="btn btn-warning" href="@Url.Action("DatosCliente","Cliente")">Volver</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function validarFormulario() {
+        var tipoDocu = document.getElementsByName("tipoDocu")[0].value;
+        var nroDocu = document.getElementsByName("nroDocu")[0].value;
+        var nombre = document.getElementsByName("nombre")[0].value;
+        var apellido = document.getElementsByName("apellido")[0].value;
+        var direccion = document.getElementsByName("direccion")[0].value;
+        var fono = document.getElementsByName("fono")[0].value;
+
+        if (tipoDocu === "" || nroDocu === "" || nombre === "" || apellido === "" || direccion === "" || fono === "") {
+            alert("Por favor, complete todos los campos.");
+            return false;
+        }
+
+        return true;
+    }
+</script>
+
+

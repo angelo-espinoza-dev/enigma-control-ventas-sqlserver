@@ -1,0 +1,258 @@
+﻿<div class="container">
+    <div class="row" style="margin-top: 30px">
+        <div class="col-sm-12">
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <h2>Registro de Venta</h2>
+                </div>
+                <div class="panel-body">
+                    @using (Html.BeginForm())
+                    {
+                        <div class="form-group">
+                            @Html.Label("Usuario:")
+                            <b>@ViewBag.NombreUsuario</b>
+                        </div>
+                        <div class="form-group">
+                            @Html.Label("Cliente:")
+                            @Html.DropDownList("ClienteId", ViewBag.Clientes as SelectList, "Seleccione un cliente", new { @class = "form-control" })
+                        </div>
+                        <hr />
+                        <div class="form-group">
+                            @Html.Label("Categoría:")
+                            @Html.DropDownList("CategoriaId", (SelectList)ViewBag.Categorias, "Seleccione una categoría", new { @class = "form-control", onchange = "ObtenerProductoXCategoria(this)" })
+                        </div>
+
+                        <div class="form-group">
+                            @Html.Label("Producto:")
+                            @Html.DropDownList("ProductoId", (SelectList)ViewBag.Productos, "Seleccione un producto", new { @class = "form-control" })
+                        </div>
+
+                        <div class="form-group">
+                            @Html.Label("Cantidad:")
+                            @Html.TextBox("Cantidad", null, new { @class = "form-control", onkeypress = "return event.charCode >= 48 && event.charCode <= 57" })
+                        </div>
+
+                        <input type="button" id="btnAgregar" value="Agregar" class="btn btn-primary" />
+                    }
+                </div>
+            </div>
+            <div>
+            </div>
+        </div>
+    </div>
+    <h3>Boleta*</h3>
+    <table id="tablaVentas" class="table">
+        <thead>
+            <tr>
+                <th>Cliente</th>
+                <th>Categoría</th>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<div class="panel-body">
+    <div class="form-group">
+        @Html.Label("Total: "+ "S/")
+        <label id="totalLabel"></label>
+    </div>
+</div>
+<div class="panel-body">
+    <div class="form-group">
+        @Html.Label("Monto Recibido:")
+        @Html.TextBox("MontoRecibido", "", new { @class = "form-control", style = "width: 150px;" })
+    </div>
+</div>
+
+<div class="panel-body">
+    <input type="button" id="btnCalcular" value="Calcular" class="btn btn-info btn-lg" />
+    <input type="button" id="btnGrabar" value="Grabar" class="btn btn-success btn-lg" />
+</div>
+<hr />
+<div class="col-sm-12">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            RESUMEN DE LA VENTA
+        </div>
+        <div id="ResumenVenta" class="panel-body">
+            <!--Aqui se va a insertar el resultado de la venta-->
+        </div>
+        <div class="panel-body">
+            <input type="button" id="btnLimpiar" value="Limpiar" class="btn btn-secondary" />
+        </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var clienteSeleccionado = false;
+        var venta = {};
+        venta.detalle = [];
+
+        $(document).ready(function () {
+
+            $('#btnAgregar').on("click", adicionarProducto);
+
+            $('#btnGrabar').on("click", grabarVenta);
+
+            $('#btnCalcular').on("click", calcularTotal);
+
+            $('#btnLimpiar').on('click', function () {
+                venta.detalle = []; // Restablecer el arreglo de detalles de venta
+                $('#tablaVentas tbody').empty(); // Vaciar la tabla de ventas
+                $('#ClienteId').prop('disabled', false); // Habilitar el campo de cliente
+                $('#CategoriaId').val(''); // Restablecer el valor de la categoría
+                $('#ProductoId').val(''); // Restablecer el valor del producto
+                $('#Cantidad').val(''); // Restablecer la cantidad
+                $('#totalLabel').text(''); // Restablecer el total
+                $('#MontoRecibido').val(''); // Restablecer el monto recibido
+                $('#ResumenVenta').html(''); // Vaciar el área de resumen de venta
+            });
+
+            // Eliminar una fila al hacer clic en el botón "Eliminar"
+            $('#tablaVentas').on('click', '.btn-remove', function () {
+                var rowIndex = $(this).closest('tr').index();
+                venta.detalle.splice(rowIndex, 1); // Eliminar el producto del arreglo
+
+
+                $(this).closest('tr').remove();
+                if ($('#tablaVentas tbody tr').length === 0) {
+                    $('#ClienteId').prop('disabled', false);
+                }
+                calcularTotal();
+            });
+        });
+
+        function adicionarProducto() {
+            var productoAdicionado = {};
+            // Obtener los valores seleccionados del formulario
+            var cliente = $('#ClienteId option:selected').text();
+            var categoria = $('#CategoriaId option:selected').text();
+            var producto = $('#ProductoId option:selected').text();
+            var cantidad = $('#Cantidad').val();
+
+            venta.idCliente = $('#ClienteId').val();
+            productoAdicionado.idCategoria = $('#CategoriaId').val();
+            productoAdicionado.idProducto = $('#ProductoId').val();
+            productoAdicionado.cantidad = cantidad;
+
+            if (cliente === "Seleccione un cliente" || categoria === "Seleccione una categoría" || producto === "Seleccione un producto" || cantidad === "") {
+                // Mostrar mensaje de error o realizar alguna acción
+                alert("Por favor, complete todos los campos correctamente.");
+                return;
+            }
+
+            // Adicionar el producto al arreglo para luego grabar la información
+            venta.detalle.push(productoAdicionado);
+
+            // Agregar una nueva fila a la tabla con los datos seleccionados
+            var row = '<tr>' +
+                '<td>' + cliente + '</td>' +
+                '<td>' + categoria + '</td>' +
+                '<td>' + producto + '</td>' +
+                '<td>' + cantidad + '</td>' +
+                '<td><button class="btn btn-danger btn-sm btn-remove">Eliminar</button></td>' +
+                '</tr>';
+
+            $('#tablaVentas tbody').append(row);
+
+            // Limpiar los campos del formulario
+            $('#CategoriaId').val('');
+            $('#ProductoId').val('');
+            $('#Cantidad').val('');
+
+            $('#ClienteId').prop('disabled', true);
+        }
+
+        function ObtenerProductoXCategoria(obj) {
+            var selectedValue = $(obj).val();
+
+            if (clienteSeleccionado) {
+                $('#ClienteId').prop('disabled', true);
+            }
+
+            $.get("/Ventas/GetProductosByCategoria?categoriaId=" + selectedValue, function (data, status) {
+                LlenarComboProductos(data);
+            });
+        }
+
+        function LlenarComboProductos(response) {
+            var combo = document.getElementById("ProductoId");
+            combo.options.length = 0;
+            option = document.createElement("option");
+            option.value = "";
+            option.text = "Seleccione un producto";
+            combo.appendChild(option);
+
+            for (i = 0; i < response.data.length; i = i + 1) {
+                option = document.createElement("option");
+                option.value = response.data[i].Value;
+                option.text = response.data[i].Text;
+                combo.appendChild(option);
+            }
+        }
+
+        function grabarVenta() {
+            venta.MontoRecibido = $("#MontoRecibido").val();
+
+            if (venta.detalle.length === 0 || !venta.idCliente || venta.MontoRecibido === "") {
+                alert("Por favor, complete todos los campos antes de grabar la venta.");
+                return;
+            }
+
+
+            $.post("/Ventas/GrabarVenta", { informacionVenta: venta }, function (data) {
+                var resultadoHtml = "<p><b>Número Venta:&nbsp;</b>" + data.idVenta + "</p>";
+                resultadoHtml += "<p><b>Monto Recibido:&nbsp;</b>" + "S/."+data.MontoRecibido + "</p>";
+                resultadoHtml += "<p><b>Total:&nbsp;</b>" + "S/." + data.Total + "</p>";
+                resultadoHtml += "<p><b>Vuelto:&nbsp;</b>" + "S/." + data.Vuelto + "</p>";
+
+                $("#ResumenVenta").html(resultadoHtml);
+
+               
+            });
+        }
+        function calcularTotal() {
+            if (venta.detalle.length === 0 || !venta.idCliente) {
+               
+                return;
+            }
+
+            var total = 0;
+            for (var i = 0; i < venta.detalle.length; i++) {
+                var cantidad = venta.detalle[i].cantidad;
+                var precio = obtenerPrecioProducto(venta.detalle[i].idProducto); // Reemplaza obtenerPrecioProducto con la función que obtiene el precio del producto
+
+                total += cantidad * precio;
+            }
+
+            var totalVenta = total.toFixed(2);
+            $("#totalLabel").text(totalVenta);
+        }
+        function obtenerPrecioProducto(productoId) {
+            var precio = 0;
+
+            // Realizar una solicitud AJAX al servidor para obtener el precio del producto
+            $.ajax({
+                url: "/Ventas/ObtenerPrecioProducto", // Reemplaza la URL con la ruta correcta a tu método en el controlador
+                type: "GET",
+                data: { productoId: productoId },
+                async: false, // Establece async en false para esperar la respuesta del servidor antes de continuar
+                success: function (data) {
+                    precio = data; // Asignar el precio obtenido del servidor a la variable 'precio'
+                },
+                error: function () {
+                    alert("Error al obtener el precio del producto.");
+                }
+            });
+
+            return precio;
+        }
+
+    </script>
+}

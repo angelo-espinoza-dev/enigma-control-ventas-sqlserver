@@ -1,0 +1,89 @@
+﻿@model ventaWeb.Models.Producto
+
+@{
+    ViewBag.Title = "Registrar";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="row" style="margin-top: 30px">
+        <div class="col-sm-12">
+            <div class="panel panel-success">
+                <div class="panel-heading">
+                    <h2>Registrar Producto</h2>
+                </div>
+                <div class="panel-body">
+                    @using (Html.BeginForm("RegistrarProducto", "Producto", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.codProd, "Codigo", htmlAttributes: new { @class = "control-label" })
+                            <div>
+                                @if (Model.codProd == null || Model.codProd.Trim() == "")
+                                {
+                                    <input type="text" class="form-control" readonly value="Codigo Autogenerado">
+                                }
+                                else
+                                {
+                                    @Html.EditorFor(model => model.codProd, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                                }
+                                @Html.ValidationMessageFor(model => model.codProd, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.nomProd, "Nombre de Producto", htmlAttributes: new { @class = "control-label" })
+                            <div>
+                                @Html.EditorFor(model => model.nomProd, new { htmlAttributes = new { @class = "form-control", required = "required" } })
+                                @Html.ValidationMessageFor(model => model.nomProd, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.descProd, "Descripción", htmlAttributes: new { @class = "control-label" })
+                            <div>
+                                @Html.EditorFor(model => model.descProd, new { htmlAttributes = new { @class = "form-control", required = "required" } })
+                                @Html.ValidationMessageFor(model => model.descProd, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.idCategoria, "Categoría", htmlAttributes: new { @class = "control-label" })
+                            <div>
+                                @Html.DropDownList("idCategoria", (IEnumerable<SelectListItem>)ViewBag.categorias, "Seleccione una categoría", new { @class = "form-control", required = "required" })
+                                @Html.ValidationMessageFor(model => model.idCategoria, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.precio, "Precio", htmlAttributes: new { @class = "control-label" })
+                            <div>
+                                @Html.TextBoxFor(model => model.precio, new { @class = "form-control", @type = "text", @pattern = @"\d+(\.\d{1,2})?", @title = "Ingrese un número decimal válido", required = "required" })
+                                @Html.ValidationMessageFor(model => model.precio, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.stock, "Stock", htmlAttributes: new { @class = "control-label" })
+                            <div>
+                                @Html.TextBoxFor(model => model.stock, new { @class = "form-control", @type = "text", @step = "1", required = "required"})
+                                @Html.ValidationMessageFor(model => model.stock, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Estado</label>
+                            @Html.DropDownListFor(m => m.estado, new SelectList(new[]
+                            {
+                                new { Value = "Activo", Text = "Activo" },
+                                new { Value = "No Activo", Text = "No Activo" }
+                            }, "Value", "Text", Model.estado), "--Seleccione un estado--", new { @class = "form-control", required = "required" })
+                        </div>
+
+                        <button type="submit" class="btn btn-success">Registrar</button>
+                        <a class="btn btn-warning" href="@Url.Action("DatosProducto","Producto")">Volver</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

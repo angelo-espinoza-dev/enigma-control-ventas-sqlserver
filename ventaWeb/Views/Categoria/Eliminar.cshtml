@@ -1,0 +1,25 @@
+﻿@model ventaWeb.Models.Categoria
+
+@{
+    ViewBag.Title = "Eliminar";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row" style="margin-top:30px">
+    <div class="col-sm-12">
+        <div class="panel panel-warning">
+            <div class="panel-heading">
+                <h2>Eliminar Categoría</h2>
+            </div>
+            <div class="panel-body">
+                <div class="alert alert-danger">
+                    ¿Estás seguro de que deseas eliminar a la categoría @Html.DisplayFor(m => m.descCat)?
+                </div>
+                <form action="@Url.Action("EliminarCategoria", "Categoria", new { idCategoria = Model.idCategoria })" method="post">
+                    <button type="submit" class="btn btn-danger">Eliminar</button>
+                    <a class="btn btn-warning" href="@Url.Action("DatosCategoria", "Categoria")">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

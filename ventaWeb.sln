@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.4.33213.308
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ventaWeb", "ventaWeb\ventaWeb.csproj", "{A10EF4D2-09D7-4A47-ACF9-DE03307BA16A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A10EF4D2-09D7-4A47-ACF9-DE03307BA16A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A10EF4D2-09D7-4A47-ACF9-DE03307BA16A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A10EF4D2-09D7-4A47-ACF9-DE03307BA16A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A10EF4D2-09D7-4A47-ACF9-DE03307BA16A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {14A0AACA-9444-4A19-AC85-9A35B98A0F17}
+	EndGlobalSection
+EndGlobal

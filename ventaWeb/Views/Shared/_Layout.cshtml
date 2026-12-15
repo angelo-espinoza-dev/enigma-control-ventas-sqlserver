@@ -1,0 +1,112 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - EnigmaSystems</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <style>
+        .navbar-primary {
+            background-color: #337ab7;
+        }
+
+            .navbar-primary .navbar-nav li a {
+                color: #ffffff;
+                font-size: 18px;
+                font-family: Tahoma, Arial, sans-serif;
+                text-shadow: none;
+            }
+
+                .navbar-primary .navbar-nav li a:hover,
+                .navbar-primary .navbar-nav li a:focus,
+                .navbar-primary .navbar-nav li.open > a {
+                    background-color: #286090; /* Cambiar el color de fondo al hacer clic o al estar desplegado */
+                    color: #ffffff; /* Cambiar el color del texto al hacer clic o al estar desplegado */
+                }
+
+            .navbar-primary .navbar-brand-celeste {
+                color: #ffffff;
+                font-size: 24px;
+                font-family: Tahoma, Arial, sans-serif;
+                text-shadow: none;
+            }
+
+                .navbar-primary .navbar-brand-celeste:hover {
+                    color: #ffffff;
+                }
+
+            .navbar-primary .dropdown-menu li a {
+                color: #337ab7;
+            }
+        .navbar-inverse .navbar-nav > .open > a, .navbar-inverse .navbar-nav > .open > a:hover, .navbar-inverse .navbar-nav > .open > a:focus {
+            color: #fff;
+            background-color: #1c4161;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar navbar-inverse navbar-fixed-top navbar-primary">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse" title="more options">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                @Html.ActionLink("EnigmaSystems", "Inicio", "Home", new { area = "" }, new { @class = "navbar-brand navbar-brand-celeste" })
+            </div>
+            <div class="navbar-collapse collapse">
+                <ul class="nav navbar-nav">
+
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Clientes <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li>@Html.ActionLink("Datos de Clientes", "DatosCliente", "Cliente")</li>
+
+                        </ul>
+                    </li>
+
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Productos <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li>@Html.ActionLink("Categorias", "DatosCategoria", "Categoria")</li>
+                            <li>@Html.ActionLink("Productos", "DatosProducto", "Producto")</li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Mantenimiento <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li>@Html.ActionLink("Roles", "DatosRol", "Rol")</li>
+
+                            <li>@Html.ActionLink("Usuarios", "DatosUsuario", "Usuario")</li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Ventas <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li>@Html.ActionLink("Registrar Venta", "RegistrarVenta", "Ventas")</li>
+
+                            <li>@Html.ActionLink("Consultar Venta", "ConsultaVenta", "Consulta")</li>
+                        </ul>
+                    </li>
+                    
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - Mi aplicación ASP.NET</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>
